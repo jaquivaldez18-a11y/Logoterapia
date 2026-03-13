@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intención Paradójica — Viktor Frankl</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f5f4f0;color:#1a1a18;min-height:100vh;padding:20px 12px}
+.wrap{max-width:900px;margin:0 auto}
+.section-title{font-size:12px;font-weight:500;color:#888780;letter-spacing:.06em;margin-bottom:10px;text-transform:uppercase;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:6px}
+.card{background:#fff;border:0.5px solid #d3d1c7;border-radius:12px;padding:14px 14px 12px;cursor:pointer;transition:border-color .18s,transform .12s;text-align:left}
+.card:hover{border-color:#888780;transform:translateY(-2px)}
+.card .icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:18px}
+.card .icon.p{background:#EEEDFE}
+.card .icon.t{background:#E1F5EE}
+.card .icon.c{background:#FCEBEB}
+.card h4{font-size:13px;font-weight:500;color:#1a1a18;margin-bottom:3px}
+.card p{font-size:12px;color:#5f5e5a;line-height:1.4}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500}
+.badge.i{background:#E1F5EE;color:#085041}
+.badge.c{background:#FCEBEB;color:#791F1F}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:16px;border:0.5px solid #b4b2a9;padding:28px 28px 24px;max-width:440px;width:90%;position:relative;max-height:80vh;overflow-y:auto}
+.modal h3{font-size:17px;font-weight:500;color:#1a1a18;margin-bottom:8px}
+.modal .tag{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;margin-bottom:12px}
+.modal .tag.ind{background:#E1F5EE;color:#0F6E56}
+.modal .tag.cont{background:#FCEBEB;color:#A32D2D}
+.modal .tag.def{background:#EEEDFE;color:#3C3489}
+.modal .tag.mec{background:#E6F1FB;color:#185FA5}
+.modal .tag.fig{background:#FAEEDA;color:#633806}
+.modal p{font-size:14px;line-height:1.65;color:#5f5e5a}
+.modal .close-btn{position:absolute;top:14px;right:16px;background:none;border:0.5px solid #b4b2a9;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px;color:#5f5e5a}
+.modal .close-btn:hover{background:#f1efe8}
+.hero-hint{font-size:11px;color:#888780;text-align:center;margin-bottom:6px}
+.svg-wrap{position:relative;width:100%;border-radius:16px;overflow:hidden;margin-bottom:6px}
+.footer{font-size:11px;color:#888780;text-align:center;margin-top:14px;padding-top:8px;border-top:0.5px solid #d3d1c7}
+
+@media(prefers-color-scheme:dark){
+  body{background:#1e1d1b;color:#e8e6e0}
+  .card{background:#2c2c2a;border-color:#444441}
+  .card h4{color:#e8e6e0}
+  .card p{color:#888780}
+  .card:hover{border-color:#888780}
+  .modal{background:#2c2c2a;border-color:#444441}
+  .modal h3{color:#e8e6e0}
+  .modal p{color:#b4b2a9}
+  .modal .close-btn{border-color:#444441;color:#b4b2a9}
+  .modal .close-btn:hover{background:#3d3d3a}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="hero-hint">Haz clic en cualquier elemento de la ilustración para explorar</p>
+
+<div class="svg-wrap">
+<svg width="100%" viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" style="display:block;cursor:default">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#534AB7" stop-opacity=".7"/>
+      <stop offset="100%" stop-color="#085041" stop-opacity=".5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="680" height="270" rx="16" fill="#26215C"/>
+  <rect width="680" height="270" rx="16" fill="url(#hg)" opacity=".6"/>
+
+  <!-- Título -->
+  <text font-family="'Inter',sans-serif" font-size="15" font-weight="500" fill="white" x="340" y="34" text-anchor="middle">Intención Paradójica — Viktor Frankl</text>
+  <text font-family="'Inter',sans-serif" font-size="11" fill="#9FE1CB" x="340" y="52" text-anchor="middle">Técnica Logoterapéutica · haz clic en cada elemento</text>
+
+  <!-- MIEDO -->
+  <g id="el-miedo" style="cursor:pointer" onclick="openModal('miedo')">
+    <rect x="30" y="78" width="155" height="58" rx="10" fill="#E24B4A" opacity=".18" stroke="#F09595" stroke-width="0.5"/>
+    <text font-family="'Inter',sans-serif" font-size="12" fill="#F7C1C1" x="107" y="101" text-anchor="middle" font-weight="500">MIEDO / FOBIA</text>
+    <text font-family="'Inter',sans-serif" font-size="10" fill="#F09595" x="107" y="120" text-anchor="middle">Huir del síntoma</text>
+    <rect x="30" y="78" width="155" height="58" rx="10" fill="none" stroke="#F09595" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.6;0" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <text font-family="'Inter',sans-serif" font-size="9" fill="#CECBF6" x="107" y="148" text-anchor="middle" opacity=".6">👆 clic</text>
+  </g>
+
+  <path d="M185 107L232 127" fill="none" stroke="#F09595" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="4 3"/>
+
+  <!-- FIGURA -->
+  <g id="el-persona" style="cursor:pointer" onclick="openModal('persona')">
+    <rect x="290" y="158" width="74" height="46" rx="4" fill="#AFA9EC" opacity=".35"/>
+    <rect x="280" y="150" width="94" height="12" rx="3" fill="#CECBF6" opacity=".45"/>
+    <rect x="329" y="130" width="3" height="22" fill="#9FE1CB" opacity=".8"/>
+    <ellipse cx="330" cy="127" rx="5" ry="7" fill="#9FE1CB" opacity=".7"/>
+    <ellipse cx="330" cy="105" rx="13" ry="13" fill="#CECBF6"/>
+    <rect x="318" y="118" width="24" height="32" rx="6" fill="#AFA9EC"/>
+    <line x1="318" y1="124" x2="303" y2="137" stroke="#AFA9EC" stroke-width="5" stroke-linecap="round"/>
+    <line x1="342" y1="124" x2="357" y2="137" stroke="#AFA9EC" stroke-width="5" stroke-linecap="round"/>
+    <line x1="324" y1="150" x2="318" y2="167" stroke="#7F77DD" stroke-width="5" stroke-linecap="round"/>
+    <line x1="336" y1="150" x2="342" y2="167" stroke="#7F77DD" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="318" cy="102" r="3" fill="#85B7EB" opacity=".9"/>
+    <circle cx="343" cy="100" r="2.5" fill="#85B7EB" opacity=".7"/>
+    <circle cx="314" cy="110" r="2" fill="#85B7EB" opacity=".6"/>
+    <circle cx="346" cy="109" r="1.8" fill="#85B7EB" opacity=".5"/>
+    <text font-family="'Inter',sans-serif" font-size="9" fill="#CECBF6" x="330" y="185" text-anchor="middle" opacity=".5">👆 clic</text>
+  </g>
+
+  <!-- INTENCIÓN PARADÓJICA -->
+  <g id="el-ip" style="cursor:pointer" onclick="openModal('ip')">
+    <rect x="492" y="78" width="160" height="58" rx="10" fill="#0F6E56" opacity=".25" stroke="#5DCAA5" stroke-width="0.5"/>
+    <text font-family="'Inter',sans-serif" font-size="11" fill="#9FE1CB" x="572" y="99" text-anchor="middle" font-weight="500">INTENCIÓN PARADÓJICA</text>
+    <text font-family="'Inter',sans-serif" font-size="10" fill="#5DCAA5" x="572" y="118" text-anchor="middle">¡Desea que suceda!</text>
+    <rect x="492" y="78" width="160" height="58" rx="10" fill="none" stroke="#5DCAA5" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.6;0" dur="2.4s" repeatCount="indefinite"/>
+    </rect>
+    <text font-family="'Inter',sans-serif" font-size="9" fill="#CECBF6" x="572" y="148" text-anchor="middle" opacity=".6">👆 clic</text>
+  </g>
+
+  <path d="M492 107L428 127" fill="none" stroke="#5DCAA5" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="4 3"/>
+
+  <!-- CÍRCULO VICIOSO -->
+  <g id="el-circulo" style="cursor:pointer" onclick="openModal('circulo')">
+    <text font-family="'Inter',sans-serif" font-size="10" fill="#AFA9EC" x="118" y="198" text-anchor="middle" font-weight="500">SÍNTOMA</text>
+    <text font-family="'Inter',sans-serif" font-size="10" fill="#AFA9EC" x="542" y="198" text-anchor="middle" font-weight="500">FOBIA</text>
+    <path d="M148 190Q340 168 512 190" fill="none" stroke="#7F77DD" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7" marker-end="url(#arr)"/>
+    <text font-family="'Inter',sans-serif" font-size="9" fill="#CECBF6" x="340" y="180" text-anchor="middle" opacity=".8">1 Evoca</text>
+    <path d="M512 200Q340 222 148 200" fill="none" stroke="#7F77DD" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7" marker-end="url(#arr)"/>
+    <text font-family="'Inter',sans-serif" font-size="9" fill="#CECBF6" x="340" y="222" text-anchor="middle" opacity=".8">2 Refuerza</text>
+    <text font-family="'Inter',sans-serif" font-size="9" fill="#CECBF6" x="340" y="242" text-anchor="middle" opacity=".5">👆 clic para entender el círculo vicioso</text>
+  </g>
+
+  <!-- HUMOR -->
+  <g id="el-humor" style="cursor:pointer" onclick="openModal('humor')">
+    <rect x="262" y="59" width="136" height="18" rx="9" fill="#085041" opacity=".7"/>
+    <text font-family="'Inter',sans-serif" font-size="9" fill="#9FE1CB" x="330" y="71" text-anchor="middle">😄 Basada en el humor humano</text>
+    <rect x="262" y="59" width="136" height="18" rx="9" fill="none" stroke="#5DCAA5" stroke-width="1" opacity="0">
+      <animate attributeName="opacity" values="0;0.8;0" dur="2.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- RESULTADO -->
+  <g id="el-resultado" style="cursor:pointer" onclick="openModal('resultado')">
+    <rect x="252" y="245" width="156" height="20" rx="8" fill="#1D9E75" opacity=".3" stroke="#5DCAA5" stroke-width="0.5"/>
+    <text font-family="'Inter',sans-serif" font-size="10" fill="#9FE1CB" x="330" y="258" text-anchor="middle" font-weight="500">↓ Ansiedad anticipatoria</text>
+  </g>
+</svg>
+</div>
+
+<!-- Conceptos -->
+<p class="section-title">Conceptos de logoterapia</p>
+<div class="grid">
+  <div class="card" onclick="openModal('hiperreflexion')"><div class="icon p">🔁</div><h4>Hiperreflexión</h4><p>Exceso de atención al síntoma</p></div>
+  <div class="card" onclick="openModal('hiperintencion')"><div class="icon p">🎯</div><h4>Hiperintención</h4><p>Buscar el placer de forma directa</p></div>
+  <div class="card" onclick="openModal('ansiedad')"><div class="icon p">😰</div><h4>Ansiedad anticipatoria</h4><p>El miedo provoca lo que se teme</p></div>
+  <div class="card" onclick="openModal('autodistanciamiento')"><div class="icon t">🧘</div><h4>Autodistanciamiento</h4><p>Capacidad humana de reírse de uno mismo</p></div>
+  <div class="card" onclick="openModal('derreflexion')"><div class="icon t">↩️</div><h4>Derreflexión</h4><p>Contrarrestar la hiperreflexión</p></div>
+</div>
+
+<!-- Indicaciones -->
+<p class="section-title">Indicaciones — ¿cuándo aplicarla?</p>
+<div class="grid">
+  <div class="card" onclick="openModal('ind_fobias')"><div class="icon t">✅</div><h4>Fobias y neurosis</h4><p><span class="badge i">Indicada</span></p></div>
+  <div class="card" onclick="openModal('ind_obsesivo')"><div class="icon t">✅</div><h4>T. obsesivo-compulsivo</h4><p><span class="badge i">Indicada</span></p></div>
+  <div class="card" onclick="openModal('ind_sexual')"><div class="icon t">✅</div><h4>Neurosis sexuales</h4><p><span class="badge i">Indicada</span></p></div>
+  <div class="card" onclick="openModal('ind_agudo')"><div class="icon t">✅</div><h4>Casos agudos breves</h4><p><span class="badge i">Indicada</span></p></div>
+  <div class="card" onclick="openModal('ind_cronico')"><div class="icon t">✅</div><h4>Casos crónicos</h4><p><span class="badge i">Evidencia clínica</span></p></div>
+</div>
+
+<!-- Contraindicaciones -->
+<p class="section-title">Contraindicaciones — ¿cuándo NO aplicarla?</p>
+<div class="grid">
+  <div class="card" onclick="openModal('cont_psicosis')"><div class="icon c">⛔</div><h4>Depresiones psicóticas</h4><p><span class="badge c">Contraindicada</span></p></div>
+  <div class="card" onclick="openModal('cont_culpa')"><div class="icon c">⛔</div><h4>Autoacusación severa</h4><p><span class="badge c">Contraindicada</span></p></div>
+  <div class="card" onclick="openModal('cont_suicidio')"><div class="icon c">⛔</div><h4>Riesgo de suicidio</h4><p><span class="badge c">Contraindicada</span></p></div>
+  <div class="card" onclick="openModal('cont_esquizofrenia')"><div class="icon c">⛔</div><h4>Esquizofrenia</h4><p><span class="badge c">Contraindicada</span></p></div>
+  <div class="card" onclick="openModal('cont_humor')"><div class="icon c">⚠️</div><h4>Sin capacidad de humor</h4><p><span class="badge c">Uso limitado</span></p></div>
+</div>
+
+<div class="footer">Frankl, V. E. (2015). Fundamentos y aplicaciones de la logoterapia. Herder Editorial · pp. 101–117</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="closeIfBg(event)">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">Cerrar</button>
+    <h3 id="modal-title"></h3>
+    <span class="tag" id="modal-tag"></span>
+    <p id="modal-body"></p>
+  </div>
+</div>
+
+<script>
+const data = {
+  miedo:{title:"Miedo / Fobia y la huida del síntoma",tag:"Mecanismo patogénico",tagClass:"mec",body:"Según Frankl, huir del miedo es el patrón fóbico fundamental y un patrón patógeno de conducta. El individuo tiene la intención de evitar las situaciones que producen angustia. En logoterapia esto se llama 'huir del miedo'. El paciente realmente teme los efectos potenciales del miedo: un desmayo, un ataque coronario, u otro tipo de colapso. El miedo tiende a hacer que ocurra precisamente lo que se teme, generando el círculo vicioso de la ansiedad anticipatoria. Cuanto más lucha el paciente, más fuertes se vuelven los síntomas."},
+  persona:{title:"El paciente — ansiedad ante el público",tag:"Caso ilustrativo",tagClass:"fig",body:"Esta figura representa uno de los casos más emblemáticos de Frankl: la ansiedad anticipatoria ante una situación temida, como hablar en público. El paciente suda, tiembla y se paraliza precisamente porque teme sudar y temblar. Frankl también describe el caso de un estudiante universitario que se quejaba de estar muy ansioso por un examen oral. Le sugirió que escribiera en cada día de su agenda la palabra 'ANSIEDAD' en mayúsculas y planificara vivir una semana de ansiedad. El estudiante se sintió muy aliviado, porque ahora sufría de ansiedad, pero no de ansiedad por la ansiedad."},
+  ip:{title:"Intención Paradójica — el giro terapéutico",tag:"Técnica logoterapéutica",tagClass:"def",body:"La intención paradójica implica que el paciente sea alentado a hacer o desear que suceda precisamente lo que él teme. Al alentar al paciente para que haga o desee que ocurra lo que teme, se genera una inversión de la atención: el temor patógeno es reemplazado por el deseo paradójico. En ese mismo acto se quita el viento de las velas de la ansiedad anticipatoria. La técnica debe formularse siempre de la manera más humorística posible, utilizando la capacidad humana de autodistanciamiento. El Dr. Gerz reportó 88.2% de éxito en pacientes con fobias."},
+  circulo:{title:"El círculo vicioso síntoma ↔ fobia",tag:"Mecanismo patogénico",tagClass:"mec",body:"Frankl describe un mecanismo de retroalimentación (feedback) en el que: 1) Un síntoma evoca una fobia. 2) La fobia provoca el síntoma. 3) La recurrencia del síntoma refuerza la fobia. El paciente queda encerrado en una burbuja. Este mismo mecanismo opera en los neuróticos obsesivo-compulsivos: cuanto más luchan contra sus obsesiones, más fuertes son los síntomas. La presión induce contrapresión y esta incrementa la presión. La intención paradójica rompe este ciclo al invertir la intención del paciente: en lugar de huir del síntoma, lo desea activamente."},
+  humor:{title:"El papel del humor en la intención paradójica",tag:"Fundamento humano",tagClass:"def",body:"Frankl enfatiza que la intención paradójica siempre debe formularse de la manera más humorística posible. El humor es, definitivamente, un fenómeno humano: ningún animal es capaz de reír. Lo más importante es que el humor le permite al hombre crear una perspectiva, poner distancia entre él y lo que debe afrontar. Del mismo modo, el humor le permite distanciarse de sí mismo y así lograr el máximo control posible de sí mismo. La intención paradójica consigue hacer uso de la capacidad humana de autodistanciamiento."},
+  resultado:{title:"Reducción de la ansiedad anticipatoria",tag:"Resultado terapéutico",tagClass:"ind",body:"El resultado central de la intención paradójica es la ruptura del bucle de retroalimentación entre síntoma y fobia. Al invertir la intención — deseando el síntoma en lugar de huir de él — se quita el viento de las velas de la ansiedad anticipatoria. El temor patógeno es reemplazado por el deseo paradójico. Frankl describe el caso de un paciente que rehusaba abandonar su casa por miedo a colapsar en la calle. El médico le sugirió que saliera y tratara de tener un ataque cardíaco. Fue la primera vez que el paciente pudo quebrar la burbuja en que se había encerrado."},
+  hiperreflexion:{title:"Hiperreflexión",tag:"Concepto logoterapéutico",tagClass:"def",body:"La hiperreflexión es la excesiva atención que el paciente pone sobre sí mismo o sobre su síntoma. Frankl observó este fenómeno especialmente en la cultura norteamericana, donde la autointerpretación y la autorrealización se convierten en los más altos valores. Cuanta más atención presta el paciente al síntoma, más lo refuerza. Es el caso del ciempiés de la fábula: cuando se preguntó en qué orden movía sus pies, quedó paralizado de inanición. La logoterapia combate esto con la derreflexión."},
+  hiperintencion:{title:"Hiperintención",tag:"Concepto logoterapéutico",tagClass:"def",body:"La hiperintención ocurre cuando el individuo busca directamente el placer como fin en sí mismo. Frankl explica que la intención directa de placer se anula a sí misma: cuanto más se afana alguien en conseguir placer, más esquivo se le hace el objetivo. Esto es especialmente relevante en las neurosis sexuales, donde la experiencia sexual se convierte en objeto de atención e intención al mismo tiempo, estrangulando la respuesta natural."},
+  ansiedad:{title:"Ansiedad anticipatoria",tag:"Mecanismo patogénico",tagClass:"mec",body:"Es el mecanismo central que la intención paradójica busca romper. El paciente tiene miedo a que ocurra algo. Ese miedo hace, precisamente, que suceda lo que teme. El síntoma refuerza la fobia y la fobia provoca el síntoma, estableciendo un círculo vicioso. Frankl lo ilustra con el 'miedo al miedo': el paciente no teme la situación misma, sino los efectos potenciales del miedo (desmayo, ataque coronario, etc.)."},
+  autodistanciamiento:{title:"Autodistanciamiento",tag:"Capacidad humana única",tagClass:"def",body:"Es una de las dos capacidades esenciales de la existencia humana que sustentan las técnicas logoterapéuticas. El humor le permite al ser humano poner distancia entre él y lo que debe afrontar, logrando el máximo control posible de sí mismo. Frankl afirma que ningún animal es capaz de reír; la capacidad de autodistanciarse mediante el humor es distintivamente humana. La intención paradójica hace uso preciso de esta capacidad."},
+  derreflexion:{title:"Derreflexión",tag:"Técnica logoterapéutica",tagClass:"def",body:"Técnica que contrarresta la hiperreflexión. Se aplica especialmente en neurosis sexuales como frigidez o impotencia, donde la experiencia sexual es estrangulada al convertirse en objeto de atención e intención. Al redirigir la atención fuera del síntoma, la función natural puede recuperarse. La derreflexión trabaja desde la capacidad de autotrascendencia del ser humano, es decir, su capacidad de dirigirse hacia algo o alguien más allá de sí mismo."},
+  ind_fobias:{title:"Fobias y neurosis de ansiedad",tag:"Indicación",tagClass:"ind",body:"La intención paradójica está especialmente indicada para el tratamiento de fobias. Frankl explica que el desarrollo de una fobia puede ser obviado al confrontar al paciente con la situación que empieza a temer. Se invita al paciente a intentar, de forma humorística, que ocurra exactamente lo que teme. El Dr. Gerz reportó que el 88.2% de sus pacientes con fobias se recuperaron o lograron mejoras importantes."},
+  ind_obsesivo:{title:"Trastorno obsesivo-compulsivo",tag:"Indicación",tagClass:"ind",body:"La intención paradójica es apropiada para el tratamiento breve de pacientes obsesivo-compulsivos. Los neuróticos obsesivo-compulsivos luchan contra sus obsesiones, pero cuanto más luchan, más fuertes son los síntomas. Si se logra que el paciente deje de luchar mediante la intención paradójica, los síntomas pronto irán desvaneciéndose. Frankl describe casos exitosos incluso con compulsiones de décadas de duración."},
+  ind_sexual:{title:"Neurosis sexuales",tag:"Indicación",tagClass:"ind",body:"La derreflexión es parte central del tratamiento logoterapéutico de neurosis sexuales. En casos de impotencia, el paciente aborda la relación como algo que le es demandado. Frankl desarrolló una técnica logoterapéutica específica para suprimir este tipo de exigencia, y reporta que incluso médicos de orientación freudiana la utilizaban con éxito en su consultorio de Viena."},
+  ind_agudo:{title:"Casos agudos y terapias breves",tag:"Indicación",tagClass:"ind",body:"Gerz considera la intención paradójica adecuada especialmente en casos agudos para terapias breves. Los pacientes con fobias o TOC de pocos meses respondieron a la técnica en 4 a 12 sesiones. Muchos autores coinciden en que se trata de un tratamiento breve y efectivo, lo cual la hace especialmente valiosa en contextos de recursos limitados."},
+  ind_cronico:{title:"Casos crónicos (con evidencia)",tag:"Indicación",tagClass:"ind",body:"Frankl cita evidencia de que la intención paradójica también funciona en casos crónicos. El ejemplo más llamativo es el de una mujer de 65 años que desde hacía 60 años sufría una compulsión a lavarse las manos, tratada exitosamente. Gerz reportó que los pacientes crónicos necesitaron dos sesiones semanales durante 12 meses, pero la mayoría logró recuperarse."},
+  cont_psicosis:{title:"Depresiones psicóticas",tag:"Contraindicación",tagClass:"cont",body:"La intención paradójica se encuentra estrictamente contraindicada en casos de depresiones psicóticas. Frankl advierte que sería un error interpretar las autoacusaciones de estos pacientes como culpa existencial genuina. Esta interpretación podría reforzar los sentimientos de culpa hasta el extremo de que el paciente llegara al suicidio. Para estos pacientes está reservada una técnica logoterapéutica especial cuyo principio es la disminución de los sentimientos de culpa."},
+  cont_culpa:{title:"Tendencia severa a la autoacusación",tag:"Contraindicación",tagClass:"cont",body:"En pacientes con fuerte tendencia a la autoacusación, la aplicación sin preparación puede ser contraproducente. Gerz y Lebzeltern demostraron que en algunos casos la técnica no puede ser aplicada si no es precedida de persuasión. Frankl advierte que este es especialmente el caso en obsesiones con blasfemias, para cuyo tratamiento se ha desarrollado una técnica especial que debe preceder a la intención paradójica."},
+  cont_suicidio:{title:"Riesgo de suicidio",tag:"Contraindicación",tagClass:"cont",body:"En casos de depresión severa con riesgo suicida, la logoterapia dispone de un test especial para evaluar el riesgo. La intención paradójica no es la técnica indicada. Frankl es explícito: mientras haya un vacío existencial en el paciente, los síntomas podrán precipitarse. El encuentro logoterapéutico continúa más allá del punto en que muchas otras terapias se detienen, buscando compromisos con propósitos significativos de vida."},
+  cont_esquizofrenia:{title:"Esquizofrenia",tag:"Contraindicación",tagClass:"cont",body:"En pacientes esquizofrénicos, la logoterapia está lejos de proporcionar un tratamiento causal. Se recomienda como complemento la derreflexión, no la intención paradójica como técnica principal. Debe combinarse con farmacoterapia y no puede substituir al tratamiento médico de base."},
+  cont_humor:{title:"Paciente sin capacidad de humor",tag:"Contraindicación / Uso limitado",tagClass:"cont",body:"La intención paradójica debe formularse siempre de manera humorística, pues hace uso del autodistanciamiento. Frankl narra el caso de un guardia de museo que era demasiado necio como para entender la técnica. Gordon Allport planteó la pregunta de si el sentido del humor está disponible en todos los pacientes; Frankl reconoce diferencias cuantitativas, pero sostiene que en principio todos los seres humanos son capaces de distanciarse de sí mismos."}
+};
+
+function openModal(key){
+  const d=data[key];
+  document.getElementById('modal-title').textContent=d.title;
+  const tag=document.getElementById('modal-tag');
+  tag.textContent=d.tag;tag.className='tag '+d.tagClass;
+  document.getElementById('modal-body').textContent=d.body;
+  document.getElementById('modal-bg').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open')}
+function closeIfBg(e){if(e.target===document.getElementById('modal-bg'))closeModal()}
+
+document.querySelectorAll('svg g[id]').forEach(g=>{
+  g.addEventListener('mouseenter',()=>{g.style.opacity='.82'});
+  g.addEventListener('mouseleave',()=>{g.style.opacity='1'});
+});
+</script>
+</body>
+</html>
